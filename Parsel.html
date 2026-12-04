@@ -1,0 +1,3431 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123d34">
+  <meta name="description" content="Parsel Jaya & Hampers Studio — galeri buket bunga, buket buah, seserahan, dan hampers istimewa di Jl. Pancasila.">
+
+  <title>Parsel Jaya & Hampers Studio | Art of Thoughtful Gifting</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       PARSEL JAYA & HAMPERS STUDIO
+       Single-file website: HTML + CSS + JS
+    ========================================= */
+
+    :root {
+      --emerald: #123d34;
+      --emerald-light: #1e594a;
+      --navy: #142534;
+      --gold: #b99a5d;
+      --champagne: #eadbb9;
+      --cream: #faf8f2;
+      --white: #fffefa;
+      --ink: #24332e;
+      --muted: #748078;
+      --line: rgba(18, 61, 52, 0.13);
+      --shadow: 0 20px 60px rgba(20, 45, 36, 0.10);
+      --radius: 22px;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "Plus Jakarta Sans", sans-serif;
+      --container: 1200px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    body.no-scroll {
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    ::selection {
+      color: white;
+      background: var(--emerald);
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 44px));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 42px;
+    }
+
+    .section-heading.center {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 15px;
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      color: var(--emerald);
+      font-family: var(--serif);
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 6.6vw, 6.1rem);
+      letter-spacing: -0.055em;
+    }
+
+    h2 {
+      font-size: clamp(2.1rem, 4.5vw, 3.7rem);
+      letter-spacing: -0.035em;
+    }
+
+    h3 {
+      font-size: 1.55rem;
+    }
+
+    p {
+      color: var(--muted);
+    }
+
+    .section-heading > p {
+      margin-top: 17px;
+      font-size: 0.96rem;
+    }
+
+    .text-gold {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .divider {
+      width: 65px;
+      height: 2px;
+      background: var(--gold);
+      margin: 22px 0;
+    }
+
+    /* Navigation */
+
+    .announcement {
+      padding: 8px 15px;
+      background: var(--emerald);
+      color: var(--champagne);
+      text-align: center;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 50;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: rgba(250, 248, 242, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .nav-container {
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-symbol {
+      display: grid;
+      width: 43px;
+      height: 43px;
+      place-items: center;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 1.5rem;
+    }
+
+    .brand-name {
+      color: var(--emerald);
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-name small {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.57rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: #536159;
+      font-size: 0.79rem;
+      font-weight: 700;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a::after {
+      position: absolute;
+      right: 0;
+      bottom: -7px;
+      left: 0;
+      height: 1px;
+      background: var(--gold);
+      content: "";
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--emerald);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: 1px solid var(--emerald);
+      border-radius: 999px;
+      background: var(--emerald);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .nav-cart-btn:hover {
+      background: var(--emerald-light);
+      transform: translateY(-1px);
+    }
+
+    .cart-badge {
+      display: inline-grid;
+      min-width: 21px;
+      height: 21px;
+      padding: 0 6px;
+      place-items: center;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 43px;
+      height: 43px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+      color: var(--emerald);
+      font-size: 1.35rem;
+    }
+
+    /* Hero */
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 80px 0 95px;
+      background:
+        radial-gradient(circle at 8% 10%, rgba(234, 219, 185, 0.38), transparent 30%),
+        var(--cream);
+    }
+
+    .hero::before {
+      position: absolute;
+      top: 40px;
+      right: -130px;
+      width: 380px;
+      height: 380px;
+      border: 1px solid rgba(185, 154, 93, 0.19);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.93fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-copy h1 {
+      max-width: 700px;
+      margin-bottom: 24px;
+    }
+
+    .hero-copy > p {
+      max-width: 550px;
+      font-size: 0.98rem;
+    }
+
+    .hero-description {
+      margin-bottom: 27px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border: 1px solid var(--emerald);
+      border-radius: 999px;
+      background: var(--emerald);
+      color: var(--white);
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--emerald);
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: all 0.25s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #f5efe2;
+    }
+
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 0.77rem;
+    }
+
+    .note-symbol {
+      display: grid;
+      width: 43px;
+      height: 43px;
+      flex-shrink: 0;
+      place-items: center;
+      border: 1px solid rgba(185, 154, 93, 0.5);
+      border-radius: 50%;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 1.3rem;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 535px;
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0 25px 24px 30px;
+      overflow: hidden;
+      border-radius: 190px 190px 25px 25px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1s ease;
+    }
+
+    .hero-visual:hover .hero-photo img {
+      transform: scale(1.035);
+    }
+
+    .hero-stamp {
+      position: absolute;
+      top: 36px;
+      right: -7px;
+      display: grid;
+      width: 100px;
+      height: 100px;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,0.65);
+      border-radius: 50%;
+      background: rgba(234, 219, 185, 0.91);
+      color: var(--emerald);
+      font-family: var(--serif);
+      font-size: 0.92rem;
+      line-height: 1.35;
+      text-align: center;
+      transform: rotate(8deg);
+    }
+
+    .hero-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: min(260px, 78%);
+      padding: 20px 22px;
+      border: 1px solid rgba(255,255,255,0.65);
+      border-radius: 17px;
+      background: rgba(255, 254, 250, 0.89);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-caption strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--emerald);
+      font-family: var(--serif);
+      font-size: 1.15rem;
+    }
+
+    .hero-caption span {
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    /* Brand qualities */
+
+    .qualities {
+      padding: 27px 0;
+      border-block: 1px solid var(--line);
+      background: rgba(255, 254, 250, 0.66);
+    }
+
+    .qualities-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .quality {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--emerald);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .quality-icon {
+      display: grid;
+      width: 39px;
+      height: 39px;
+      flex-shrink: 0;
+      place-items: center;
+      border-radius: 50%;
+      background: #f0e7d5;
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+
+    /* About */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      align-items: center;
+      gap: 75px;
+    }
+
+    .about-image {
+      position: relative;
+      min-height: 510px;
+    }
+
+    .about-image img {
+      position: absolute;
+      inset: 0 35px 30px 0;
+      width: calc(100% - 35px);
+      height: calc(100% - 30px);
+      border-radius: 170px 170px 22px 22px;
+      object-fit: cover;
+    }
+
+    .about-image::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 60%;
+      height: 42%;
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      content: "";
+      z-index: -1;
+    }
+
+    .about-copy h2 {
+      margin-bottom: 20px;
+    }
+
+    .about-copy p {
+      margin-bottom: 17px;
+      font-size: 0.91rem;
+    }
+
+    .signature {
+      margin-top: 24px;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-style: italic;
+    }
+
+    /* Categories */
+
+    .catalog-section {
+      background: #f1eee6;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 25px;
+    }
+
+    .catalog-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(18, 61, 52, 0.09);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 8px 30px rgba(20, 45, 36, 0.035);
+      transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+    }
+
+    .catalog-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+    }
+
+    .card-image {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 3.3;
+      background: #e8e1d5;
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s ease;
+    }
+
+    .catalog-card:hover .card-image img {
+      transform: scale(1.06);
+    }
+
+    .image-index {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      display: grid;
+      width: 37px;
+      height: 37px;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,0.55);
+      border-radius: 50%;
+      background: rgba(255, 254, 250, 0.85);
+      color: var(--emerald);
+      backdrop-filter: blur(10px);
+      font-family: var(--serif);
+      font-size: 0.9rem;
+    }
+
+    .zoom-indicator {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,0.65);
+      border-radius: 50%;
+      background: rgba(255, 254, 250, 0.85);
+      color: var(--emerald);
+      opacity: 0;
+      transform: translateY(5px);
+      transition: 0.3s ease;
+    }
+
+    .catalog-card:hover .zoom-indicator {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 25px;
+    }
+
+    .card-category {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--gold);
+      font-size: 0.67rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .card-content h3 {
+      margin-bottom: 10px;
+      font-size: 1.45rem;
+    }
+
+    .card-price {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: var(--emerald);
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .card-content p {
+      margin-bottom: 16px;
+      font-size: 0.83rem;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .text-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 0;
+      border-bottom: 1px solid rgba(185, 154, 93, 0.55);
+      padding: 0 0 4px;
+      background: transparent;
+      color: var(--emerald);
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .text-button span {
+      transition: transform 0.25s ease;
+    }
+
+    .text-button:hover span {
+      transform: translateX(4px);
+    }
+
+    .btn-order {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border: 1px solid var(--emerald);
+      border-radius: 999px;
+      background: var(--emerald);
+      color: var(--white);
+      font-size: 0.77rem;
+      font-weight: 700;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-order:hover {
+      background: var(--emerald-light);
+      transform: scale(1.03);
+    }
+
+    /* Seasonal collection */
+
+    .seasonal-section {
+      position: relative;
+      overflow: hidden;
+      background: var(--emerald);
+    }
+
+    .seasonal-section h2 {
+      color: var(--white);
+    }
+
+    .seasonal-section .section-heading > p {
+      color: rgba(255, 254, 250, 0.7);
+    }
+
+    .seasonal-section .eyebrow {
+      color: var(--champagne);
+    }
+
+    .seasonal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 23px;
+    }
+
+    .season-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,0.055);
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .season-card:hover {
+      background: rgba(255,255,255,0.10);
+      transform: translateY(-6px);
+    }
+
+    .season-card img {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .season-content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 24px;
+    }
+
+    .season-content h3 {
+      margin-bottom: 8px;
+      color: var(--champagne);
+    }
+
+    .season-price {
+      margin-bottom: 12px;
+      color: var(--white);
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .season-content p {
+      margin-bottom: 18px;
+      color: rgba(255,255,255,0.72);
+      font-size: 0.83rem;
+    }
+
+    .season-label {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: var(--champagne);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .btn-order-gold {
+      align-self: flex-start;
+      margin-top: auto;
+      padding: 9px 18px;
+      border: 1px solid var(--champagne);
+      border-radius: 999px;
+      background: var(--champagne);
+      color: var(--emerald);
+      font-size: 0.77rem;
+      font-weight: 800;
+      transition: all 0.2s ease;
+    }
+
+    .btn-order-gold:hover {
+      background: var(--white);
+    }
+
+    /* Craftsmanship */
+
+    .craft-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .craft-copy h2 {
+      margin-bottom: 22px;
+    }
+
+    .craft-copy > p {
+      margin-bottom: 18px;
+      font-size: 0.91rem;
+    }
+
+    .craft-list {
+      display: grid;
+      gap: 19px;
+      margin-top: 28px;
+    }
+
+    .craft-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    .craft-number {
+      display: grid;
+      width: 37px;
+      height: 37px;
+      flex-shrink: 0;
+      place-items: center;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      color: var(--gold);
+      font-family: var(--serif);
+    }
+
+    .craft-item h3 {
+      margin-bottom: 5px;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .craft-item p {
+      font-size: 0.81rem;
+    }
+
+    .craft-image {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .craft-image img {
+      height: 260px;
+      border-radius: 150px 150px 18px 18px;
+      object-fit: cover;
+    }
+
+    .craft-image img:last-child {
+      height: 340px;
+      margin-top: 70px;
+      border-radius: 18px 18px 150px 150px;
+    }
+
+    /* Care guide */
+
+    .care-section {
+      background: #f1eee6;
+    }
+
+    .care-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 23px;
+    }
+
+    .care-card {
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,254,250,0.78);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .care-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .care-icon {
+      display: grid;
+      width: 52px;
+      height: 52px;
+      margin-bottom: 21px;
+      place-items: center;
+      border-radius: 50%;
+      background: #e9dfca;
+      color: var(--emerald);
+      font-size: 1.4rem;
+    }
+
+    .care-card h3 {
+      margin-bottom: 13px;
+      font-size: 1.35rem;
+    }
+
+    .care-card p {
+      font-size: 0.83rem;
+    }
+
+    .care-note {
+      margin-top: 25px;
+      padding: 20px 24px;
+      border-left: 3px solid var(--gold);
+      background: rgba(255,254,250,0.75);
+      font-size: 0.84rem;
+    }
+
+    .care-note strong {
+      color: var(--emerald);
+    }
+
+    /* Location */
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: stretch;
+      gap: 35px;
+    }
+
+    .location-copy {
+      padding: 15px 0;
+    }
+
+    .location-copy h2 {
+      margin-bottom: 18px;
+    }
+
+    .location-copy > p {
+      margin-bottom: 25px;
+      font-size: 0.9rem;
+    }
+
+    .location-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .location-detail:last-child {
+      border-bottom: 0;
+    }
+
+    .location-icon {
+      display: grid;
+      width: 43px;
+      height: 43px;
+      flex-shrink: 0;
+      place-items: center;
+      border-radius: 50%;
+      background: #eee4d2;
+      color: var(--emerald);
+    }
+
+    .location-detail h3 {
+      margin-bottom: 4px;
+      font-family: var(--sans);
+      font-size: 0.87rem;
+      font-weight: 800;
+    }
+
+    .location-detail p {
+      font-size: 0.81rem;
+    }
+
+    .map-mock {
+      position: relative;
+      display: grid;
+      min-height: 440px;
+      overflow: hidden;
+      place-items: center;
+      border: 1px solid rgba(18,61,52,0.09);
+      border-radius: 26px;
+      background:
+        linear-gradient(30deg, transparent 46%, rgba(255,255,255,0.8) 47%, rgba(255,255,255,0.8) 51%, transparent 52%),
+        linear-gradient(120deg, transparent 35%, rgba(255,255,255,0.85) 36%, rgba(255,255,255,0.85) 40%, transparent 41%),
+        #dce4d8;
+    }
+
+    .map-road {
+      position: absolute;
+      width: 150%;
+      height: 23px;
+      background: rgba(255,254,250,0.86);
+      transform: rotate(-26deg);
+    }
+
+    .map-road.road-two {
+      width: 125%;
+      height: 16px;
+      transform: rotate(47deg);
+    }
+
+    .map-road.road-three {
+      width: 100%;
+      height: 12px;
+      transform: rotate(7deg) translateY(70px);
+    }
+
+    .map-block {
+      position: absolute;
+      width: 70px;
+      height: 50px;
+      border-radius: 8px;
+      background: rgba(185,154,93,0.25);
+    }
+
+    .block-one {
+      top: 16%;
+      left: 13%;
+    }
+
+    .block-two {
+      right: 13%;
+      bottom: 17%;
+      width: 95px;
+      height: 65px;
+    }
+
+    .block-three {
+      right: 15%;
+      top: 13%;
+      width: 52px;
+      height: 75px;
+    }
+
+    .map-card {
+      position: relative;
+      z-index: 2;
+      width: min(280px, 80%);
+      padding: 27px;
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 20px;
+      background: rgba(255,254,250,0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .map-pin {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 14px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--emerald);
+      color: var(--champagne);
+      font-size: 1.3rem;
+    }
+
+    .map-card h3 {
+      margin-bottom: 7px;
+      font-size: 1.4rem;
+    }
+
+    .map-card p {
+      font-size: 0.78rem;
+    }
+
+    .map-caption {
+      position: absolute;
+      right: 16px;
+      bottom: 15px;
+      z-index: 3;
+      color: #536159;
+      font-size: 0.65rem;
+    }
+
+    /* Footer */
+
+    .site-footer {
+      padding: 65px 0 25px;
+      background: var(--navy);
+      color: white;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 55px;
+    }
+
+    .site-footer .brand-name {
+      color: white;
+    }
+
+    .site-footer .brand-name small {
+      color: rgba(255,255,255,0.6);
+    }
+
+    .footer-intro {
+      max-width: 360px;
+      margin-top: 19px;
+      color: rgba(255,255,255,0.65);
+      font-size: 0.82rem;
+    }
+
+    .footer-title {
+      margin-bottom: 18px;
+      color: var(--champagne);
+      font-family: var(--sans);
+      font-size: 0.77rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 11px;
+    }
+
+    .footer-links a,
+    .footer-links p {
+      color: rgba(255,255,255,0.67);
+      font-size: 0.8rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--champagne);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 45px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      color: rgba(255,255,255,0.48);
+      font-size: 0.72rem;
+    }
+
+    /* Floating Cart Button */
+
+    .floating-cart {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      border: 2px solid var(--champagne);
+      border-radius: 999px;
+      background: var(--emerald);
+      color: var(--white);
+      box-shadow: 0 15px 35px rgba(18, 61, 52, 0.35);
+      font-size: 0.85rem;
+      font-weight: 800;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .floating-cart:hover {
+      background: var(--emerald-light);
+      transform: translateY(-3px);
+    }
+
+    /* Toast Notification */
+
+    .toast {
+      position: fixed;
+      bottom: 88px;
+      left: 50%;
+      z-index: 250;
+      padding: 12px 22px;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 14px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Shopee-Style Cart & Checkout Modal */
+
+    .cart-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 190;
+      display: none;
+      justify-content: flex-end;
+      background: rgba(8, 22, 18, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .cart-modal.open {
+      display: flex;
+      animation: fade-in 0.2s ease;
+    }
+
+    .cart-drawer {
+      display: flex;
+      flex-direction: column;
+      width: min(490px, 100%);
+      height: 100%;
+      background: var(--cream);
+      box-shadow: -15px 0 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .cart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .cart-header h2 {
+      font-size: 1.5rem;
+    }
+
+    .cart-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .cart-empty {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .cart-empty p {
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    .cart-select-all {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+
+    .cart-select-all label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .cart-items-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: auto 66px 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+    }
+
+    .cart-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    .cart-item-img {
+      width: 66px;
+      height: 66px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .cart-item-info h4 {
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--emerald);
+      margin-bottom: 3px;
+    }
+
+    .cart-item-price {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--cream);
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 26px;
+      border: 0;
+      background: transparent;
+      color: var(--emerald);
+      font-weight: 800;
+    }
+
+    .qty-btn:hover {
+      background: #e9dfca;
+    }
+
+    .qty-val {
+      min-width: 28px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .remove-item-btn {
+      border: 0;
+      background: transparent;
+      color: #b44b4b;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .checkout-section {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+      display: grid;
+      gap: 14px;
+    }
+
+    .checkout-section h3 {
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--cream);
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      color: var(--ink);
+    }
+
+    .payment-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .payment-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      background: var(--cream);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .payment-card.active {
+      border-color: var(--emerald);
+      background: #eef4f1;
+    }
+
+    .payment-card input {
+      position: absolute;
+      opacity: 0;
+    }
+
+    .payment-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+
+    .payment-desc {
+      font-size: 0.71rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .qris-box {
+      display: none;
+      padding: 16px;
+      border: 1px dashed var(--gold);
+      border-radius: 14px;
+      background: #faf7f0;
+      text-align: center;
+    }
+
+    .qris-box.visible {
+      display: block;
+      animation: fade-in 0.25s ease;
+    }
+
+    .qris-box p {
+      font-size: 0.76rem;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .qris-preview {
+      width: 210px;
+      max-width: 100%;
+      margin: 0 auto 10px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      cursor: zoom-in;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .qris-note {
+      font-size: 0.72rem;
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .cart-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .cart-total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .cart-total-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .cart-total-amount {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+
+    .btn-wa-checkout {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border: 0;
+      border-radius: 999px;
+      background: #1b7a53;
+      color: white;
+      font-size: 0.86rem;
+      font-weight: 800;
+      transition: background 0.2s ease;
+    }
+
+    .btn-wa-checkout:hover {
+      background: #145e3f;
+    }
+
+    .btn-wa-checkout:disabled {
+      background: #b5beb9;
+      cursor: not-allowed;
+    }
+
+    /* Lightbox */
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      background: rgba(8, 22, 18, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .lightbox.open {
+      display: flex;
+      animation: fade-in 0.25s ease;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      width: min(100%, 1000px);
+      max-height: 92vh;
+      text-align: center;
+    }
+
+    .lightbox-image {
+      width: auto;
+      max-width: 100%;
+      max-height: 75vh;
+      margin: 0 auto;
+      border-radius: 15px;
+      object-fit: contain;
+      box-shadow: 0 25px 80px rgba(0,0,0,0.35);
+    }
+
+    .lightbox-caption {
+      margin-top: 16px;
+      color: white;
+      font-family: var(--serif);
+      font-size: 1.3rem;
+    }
+
+    .lightbox-description {
+      margin-top: 5px;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.82rem;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -16px;
+      right: -16px;
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      color: white;
+      font-size: 1.6rem;
+    }
+
+    .lightbox-close:hover {
+      background: white;
+      color: var(--emerald);
+    }
+
+    /* Detail dialog */
+
+    .detail-dialog {
+      position: fixed;
+      inset: 0;
+      z-index: 180;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(8,22,18,0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .detail-dialog.open {
+      display: flex;
+      animation: fade-in 0.2s ease;
+    }
+
+    .dialog-panel {
+      position: relative;
+      width: min(590px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 38px;
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 24px;
+      background: var(--cream);
+      box-shadow: var(--shadow);
+    }
+
+    .dialog-panel h2 {
+      padding-right: 25px;
+      font-size: 2rem;
+    }
+
+    .dialog-panel > p {
+      margin-top: 16px;
+      font-size: 0.88rem;
+    }
+
+    .dialog-panel .detail-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .dialog-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: grid;
+      width: 37px;
+      height: 37px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: white;
+      color: var(--emerald);
+      font-size: 1.3rem;
+    }
+
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Responsive */
+
+    @media (max-width: 1050px) {
+      .nav-links {
+        gap: 15px;
+      }
+
+      .hero-grid {
+        gap: 35px;
+      }
+
+      .hero-visual {
+        min-height: 460px;
+      }
+
+      .about-grid,
+      .craft-grid {
+        gap: 40px;
+      }
+
+      .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 780px) {
+      .container {
+        width: min(var(--container), calc(100% - 32px));
+      }
+
+      .section {
+        padding: 70px 0;
+      }
+
+      .nav-container {
+        min-height: 72px;
+      }
+
+      .menu-toggle {
+        display: grid;
+        place-items: center;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 16px;
+        left: 16px;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(255,254,250,0.97);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .nav-links a {
+        padding: 12px;
+        border-radius: 10px;
+      }
+
+      .nav-links a:hover {
+        background: #f0e8da;
+      }
+
+      .nav-links a::after {
+        display: none;
+      }
+
+      .hero {
+        padding: 52px 0 65px;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .craft-grid,
+      .location-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(3rem, 12vw, 5rem);
+      }
+
+      .hero-visual {
+        min-height: 440px;
+      }
+
+      .hero-photo {
+        inset: 0 18px 20px 20px;
+      }
+
+      .hero-stamp {
+        right: 0;
+        width: 82px;
+        height: 82px;
+        font-size: 0.76rem;
+      }
+
+      .qualities-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px 10px;
+      }
+
+      .quality {
+        justify-content: flex-start;
+        font-size: 0.73rem;
+      }
+
+      .about-image {
+        min-height: 420px;
+      }
+
+      .about-copy {
+        order: -1;
+      }
+
+      .catalog-grid,
+      .seasonal-grid,
+      .care-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .card-content,
+      .season-content {
+        padding: 19px;
+      }
+
+      .card-content h3 {
+        font-size: 1.3rem;
+      }
+
+      .craft-image img {
+        height: 230px;
+      }
+
+      .craft-image img:last-child {
+        height: 290px;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+      }
+
+      .footer-grid > div:first-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .brand-name {
+        font-size: 0.96rem;
+      }
+
+      .brand-name small {
+        font-size: 0.51rem;
+      }
+
+      .brand-symbol {
+        width: 37px;
+        height: 37px;
+      }
+
+      .nav-cart-btn span.cart-label-text {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 42px;
+      }
+
+      .hero-visual {
+        min-height: 355px;
+      }
+
+      .hero-caption {
+        padding: 15px;
+      }
+
+      .hero-caption strong {
+        font-size: 1rem;
+      }
+
+      .section-heading {
+        margin-bottom: 28px;
+      }
+
+      .catalog-grid,
+      .seasonal-grid,
+      .care-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card-image {
+        aspect-ratio: 4 / 3;
+      }
+
+      .season-card img {
+        aspect-ratio: 4 / 3;
+      }
+
+      .qualities-grid {
+        gap: 16px 8px;
+      }
+
+      .quality {
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .quality-icon {
+        width: 33px;
+        height: 33px;
+      }
+
+      .about-image {
+        min-height: 340px;
+      }
+
+      .craft-image {
+        gap: 10px;
+      }
+
+      .craft-image img {
+        height: 190px;
+      }
+
+      .craft-image img:last-child {
+        height: 245px;
+        margin-top: 35px;
+      }
+
+      .map-mock {
+        min-height: 340px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 27px;
+      }
+
+      .footer-grid > div:first-child {
+        grid-column: auto;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+
+      .dialog-panel {
+        padding: 28px 23px;
+      }
+
+      .dialog-panel h2 {
+        font-size: 1.7rem;
+      }
+
+      .lightbox-close {
+        top: -14px;
+        right: -8px;
+      }
+
+      .payment-options {
+        grid-template-columns: 1fr;
+      }
+
+      .floating-cart {
+        right: 16px;
+        bottom: 16px;
+        padding: 12px 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="announcement">
+    ART OF THOUGHTFUL GIFTING · BOUQUET & HAMPERS STUDIO
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a class="brand" href="#beranda" aria-label="Parsel Jaya, kembali ke beranda">
+        <span class="brand-symbol">P</span>
+        <span class="brand-name">
+          Parsel Jaya
+          <small>& Hampers Studio</small>
+        </span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="nav-links" id="main-navigation" aria-label="Navigasi utama">
+          <a href="#beranda">Beranda</a>
+          <a href="#tentang">Tentang Kami</a>
+          <a href="#galeri">Galeri Koleksi</a>
+          <a href="#perawatan">Panduan Perawatan</a>
+          <a href="#lokasi">Lokasi</a>
+        </nav>
+
+        <button
+          class="nav-cart-btn"
+          type="button"
+          id="open-cart-nav"
+          aria-label="Buka keranjang pesanan"
+        >
+          <span>🛒</span>
+          <span class="cart-label-text">Keranjang</span>
+          <span class="cart-badge" id="nav-cart-count">0</span>
+        </button>
+
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="main-navigation"
+        >☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+
+        <div class="hero-copy">
+          <div class="eyebrow">An expression of elegance</div>
+
+          <h1>
+            Keindahan dalam setiap
+            <span class="text-gold">rangkaian.</span>
+          </h1>
+
+          <p class="hero-description">
+            Selamat datang di Parsel Jaya & Hampers Studio, ruang kreatif
+            yang menghadirkan buket dan hampers dengan sentuhan artistik,
+            detail yang diperhatikan, serta keindahan yang dirancang untuk
+            menemani berbagai momen berharga dalam kehidupan.
+          </p>
+
+          <p>
+            Berlokasi di Jl. Pancasila, kami mengapresiasi seni merangkai
+            hadiah sebagai bentuk perhatian, ungkapan kasih sayang, dan
+            cara sederhana untuk membuat seseorang merasa istimewa.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#galeri" class="btn-primary">Pilih & Pesan Koleksi →</a>
+            <button type="button" class="btn-secondary" id="open-cart-hero">
+              Lihat Keranjang (<span id="hero-cart-count">0</span>)
+            </button>
+          </div>
+
+          <div class="hero-note">
+            <span class="note-symbol">✦</span>
+            <span>
+              Pesan online via QRIS atau bayar tunai saat ambil di studio.<br>
+              Konfirmasi pesanan langsung terhubung ke WhatsApp kami.
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-photo">
+            <img
+              src="BuketBunga.jpg"
+              alt="Rangkaian buket bunga dengan nuansa elegan"
+              fetchpriority="high"
+            >
+          </div>
+
+          <div class="hero-stamp">
+            Thoughtfully<br>
+            Made<br>
+            With Love
+          </div>
+
+          <div class="hero-caption">
+            <strong>Beauty in every detail</strong>
+            <span>Sentuhan artistik untuk momen yang berarti.</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BRAND QUALITIES -->
+    <section class="qualities" aria-label="Karakteristik Parsel Jaya">
+      <div class="container qualities-grid">
+        <div class="quality">
+          <span class="quality-icon">✿</span>
+          <span>Rangkaian Artistik</span>
+        </div>
+
+        <div class="quality">
+          <span class="quality-icon">✧</span>
+          <span>Detail Penuh Perhatian</span>
+        </div>
+
+        <div class="quality">
+          <span class="quality-icon">❋</span>
+          <span>Inspirasi Personal</span>
+        </div>
+
+        <div class="quality">
+          <span class="quality-icon">♡</span>
+          <span>Elegan dan Bermakna</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="tentang">
+      <div class="container about-grid">
+
+        <div class="about-image">
+          <img
+            src="Hamperswedding.jpg"
+            alt="Hampers pernikahan elegan dengan sentuhan lembut"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="about-copy">
+          <div class="eyebrow">Our philosophy</div>
+
+          <h2>
+            Bukan sekadar hadiah,
+            melainkan sebuah
+            <span class="text-gold">ungkapan rasa.</span>
+          </h2>
+
+          <div class="divider"></div>
+
+          <p>
+            Parsel Jaya & Hampers Studio berangkat dari keyakinan bahwa
+            hadiah memiliki nilai yang lebih dalam daripada bentuk fisiknya.
+            Sebuah buket dapat menjadi ungkapan cinta, sebuah hampers dapat
+            menjadi tanda terima kasih, dan sebuah rangkaian sederhana dapat
+            menyimpan kenangan yang bertahan lama.
+          </p>
+
+          <p>
+            Kami mengangkat seni merangkai sebagai proses kreatif yang
+            menggabungkan harmoni warna, pemilihan material, keseimbangan
+            bentuk, serta kerapian pengerjaan. Setiap elemen diperhatikan
+            agar keseluruhan rangkaian terasa selaras dan menyenangkan
+            untuk dipandang.
+          </p>
+
+          <p>
+            Kami juga menghargai karakter setiap bahan. Bunga segar
+            memiliki keindahan alami yang dinamis, bunga artificial
+            memberikan kebebasan bentuk dan daya tahan, sementara buah,
+            kemasan, pita, dan ornamen dipilih berdasarkan fungsi serta
+            kesesuaiannya dengan konsep rangkaian.
+          </p>
+
+          <div class="signature">Crafted with intention.</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MAIN CATALOG -->
+    <section class="section catalog-section" id="galeri">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">The collection</div>
+          <h2>
+            Galeri karya dan
+            <span class="text-gold">pemesanan.</span>
+          </h2>
+          <p>
+            Pilih rangkaian buket atau hampers favoritmu, klik tombol
+            <strong>+ Pesan</strong> untuk memasukkannya ke keranjang, lalu
+            selesaikan pemesanan sekaligus menggunakan QRIS atau Tunai.
+          </p>
+        </div>
+
+        <div class="catalog-grid">
+
+          <!-- CATEGORY 1 -->
+          <article class="catalog-card">
+            <button
+              class="card-image lightbox-trigger"
+              type="button"
+              data-image="BuketBunga.jpg"
+              data-title="Buket Bunga Segar & Artificial"
+              data-description="Rangkaian bunga dengan harmoni warna dan tekstur."
+              aria-label="Perbesar gambar buket bunga"
+              style="display:block;width:100%;border:0;text-align:left"
+            >
+              <img
+                src="BuketBunga.jpg"
+                alt="Buket bunga dengan tampilan romantis"
+                loading="lazy"
+              >
+              <span class="image-index">01</span>
+              <span class="zoom-indicator">↗</span>
+            </button>
+
+            <div class="card-content">
+              <span class="card-category">Floral artistry</span>
+              <h3>Buket Bunga Segar & Artificial</h3>
+              <span class="card-price">Rp 175.000</span>
+
+              <p>
+                Koleksi buket bunga yang mengutamakan keseimbangan warna,
+                siluet rangkaian, dan keindahan setiap kelopak. Bunga segar
+                menghadirkan aroma lembut, sedangkan bunga artificial tahan lama.
+              </p>
+
+              <div class="card-actions">
+                <button
+                  class="text-button detail-trigger"
+                  type="button"
+                  data-title="Buket Bunga Segar & Artificial"
+                  data-description="Buket bunga dirancang melalui perpaduan bentuk, tekstur, warna, dan komposisi. Bunga segar memiliki keindahan alami yang memerlukan air bersih serta penanganan yang sesuai. Bunga artificial lebih fleksibel untuk dekorasi dan kenang-kenangan jangka panjang."
+                  data-points="Bunga segar dan bunga artificial|Pilihan nuansa romantis, klasik, minimalis, atau modern|Perpaduan kertas pembungkus dan pita dekoratif|Kartu ucapan sebagai elemen pelengkap"
+                >
+                  Detail <span>→</span>
+                </button>
+
+                <button
+                  class="btn-order add-to-cart"
+                  type="button"
+                  data-id="buket-bunga"
+                  data-name="Buket Bunga Segar & Artificial"
+                  data-price="175000"
+                  data-image="BuketBunga.jpg"
+                >
+                  + Pesan
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CATEGORY 2 -->
+          <article class="catalog-card">
+            <button
+              class="card-image lightbox-trigger"
+              type="button"
+              data-image="Parselbuah.png"
+              data-title="Buket Buah Segar Pilihan"
+              data-description="Komposisi buah dengan tampilan yang segar."
+              aria-label="Perbesar gambar buket buah"
+              style="display:block;width:100%;border:0;text-align:left"
+            >
+              <img
+                src="Parselbuah.png"
+                alt="Komposisi buah sebagai inspirasi hadiah"
+                loading="lazy"
+              >
+              <span class="image-index">02</span>
+              <span class="zoom-indicator">↗</span>
+            </button>
+
+            <div class="card-content">
+              <span class="card-category">Fresh selection</span>
+              <h3>Parsel Buah Segar Pilihan</h3>
+              <span class="card-price">Rp 210.000</span>
+
+              <p>
+                Parsel dan buket buah memadukan warna alami apel merah, pir,
+                jeruk, serta anggur segar dalam keranjang anyaman rapi dan
+                higienis untuk bingkisan keluarga maupun kerabat.
+              </p>
+
+              <div class="card-actions">
+                <button
+                  class="text-button detail-trigger"
+                  type="button"
+                  data-title="Buket Buah Segar Pilihan"
+                  data-description="Buket buah menonjolkan keindahan warna dan kesegaran bahan pangan. Buah dipilih dalam kondisi terbaik, dibersihkan dengan benar, dan ditata menggunakan pelindung serta pita dekoratif."
+                  data-points="Buah pilihan dengan kondisi visual yang baik|Kombinasi apel, pir, jeruk, dan anggur|Penataan stabil dengan keranjang anyaman|Kemasan wrapping menjaga kebersihan buah"
+                >
+                  Detail <span>→</span>
+                </button>
+
+                <button
+                  class="btn-order add-to-cart"
+                  type="button"
+                  data-id="buket-buah"
+                  data-name="Buket Buah Segar Pilihan"
+                  data-price="210000"
+                  data-image="Parselbuah.png"
+                >
+                  + Pesan
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CATEGORY 3 -->
+          <article class="catalog-card">
+            <button
+              class="card-image lightbox-trigger"
+              type="button"
+              data-image="Hamperswedding.jpg"
+              data-title="Hampers Pernikahan & Seserahan"
+              data-description="Inspirasi penataan hadiah untuk momen pernikahan."
+              aria-label="Perbesar gambar inspirasi seserahan"
+              style="display:block;width:100%;border:0;text-align:left"
+            >
+              <img
+                src="Hamperswedding.jpg"
+                alt="Inspirasi dekorasi pernikahan yang elegan"
+                loading="lazy"
+              >
+              <span class="image-index">03</span>
+              <span class="zoom-indicator">↗</span>
+            </button>
+
+            <div class="card-content">
+              <span class="card-category">Wedding collection</span>
+              <h3>Hampers Pernikahan & Seserahan</h3>
+              <span class="card-price">Rp 345.000</span>
+
+              <p>
+                Hampers pernikahan eksklusif lengkap dengan kotak hadiah floral,
+                kartu ucapan Happy Wedding, pita satin emas, serta isi pilihan
+                yang tertata anggun untuk pasangan pengantin.
+              </p>
+
+              <div class="card-actions">
+                <button
+                  class="text-button detail-trigger"
+                  type="button"
+                  data-title="Hampers Pernikahan & Seserahan"
+                  data-description="Koleksi seserahan menekankan keserasian antara wadah, isi, ornamen, dan tema pernikahan. Penataan memperhatikan keseimbangan visual, keamanan barang, serta kartu ucapan personal."
+                  data-points="Konsep penataan selaras dengan tema pernikahan|Box eksklusif dengan pita satin gold|Termasuk kartu ucapan Happy Wedding|Penyusunan isi rapi dan aman"
+                >
+                  Detail <span>→</span>
+                </button>
+
+                <button
+                  class="btn-order add-to-cart"
+                  type="button"
+                  data-id="hampers-wedding"
+                  data-name="Hampers Pernikahan & Seserahan"
+                  data-price="345000"
+                  data-image="Hamperswedding.jpg"
+                >
+                  + Pesan
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CATEGORY 4 -->
+          <article class="catalog-card">
+            <button
+              class="card-image lightbox-trigger"
+              type="button"
+              data-image="Hampersakhirtahun.jpg"
+              data-title="Hampers Natal & Akhir Tahun"
+              data-description="Inspirasi hampers dengan suasana hangat dan meriah."
+              aria-label="Perbesar gambar inspirasi hampers Natal"
+              style="display:block;width:100%;border:0;text-align:left"
+            >
+              <img
+                src="Hampersakhirtahun.jpg"
+                alt="Hampers dengan kemasan hadiah yang meriah"
+                loading="lazy"
+              >
+              <span class="image-index">04</span>
+              <span class="zoom-indicator">↗</span>
+            </button>
+
+            <div class="card-content">
+              <span class="card-category">Seasonal collection</span>
+              <h3>Hampers Natal & Akhir Tahun</h3>
+              <span class="card-price">Rp 285.000</span>
+
+              <p>
+                Koleksi akhir tahun bernuansa hangat dengan paduan warna merah,
+                emas, dan putih. Berisi sajian kopi, cokelat, teh pilihan,
+                toples kue kering, serta aksesori seduh elegan.
+              </p>
+
+              <div class="card-actions">
+                <button
+                  class="text-button detail-trigger"
+                  type="button"
+                  data-title="Hampers Natal & Akhir Tahun"
+                  data-description="Hampers Natal dan akhir tahun mengutamakan nuansa hangat serta presentasi yang meriah. Produk disusun rapi dalam kotak edisi spesial dengan pita merah dan ornamen akhir tahun."
+                  data-points="Inspirasi warna merah, putih, dan gold|Kemasan edisi spesial Merry Christmas|Kombinasi kopi, teh, cokelat, dan toples kue|Penyusunan isi rapi dan stabil"
+                >
+                  Detail <span>→</span>
+                </button>
+
+                <button
+                  class="btn-order add-to-cart"
+                  type="button"
+                  data-id="hampers-akhir-tahun"
+                  data-name="Hampers Natal & Akhir Tahun"
+                  data-price="285000"
+                  data-image="Hampersakhirtahun.jpg"
+                >
+                  + Pesan
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CATEGORY 5 -->
+          <article class="catalog-card">
+            <button
+              class="card-image lightbox-trigger"
+              type="button"
+              data-image="Harmerslebaran.jpg"
+              data-title="Hampers Lebaran & Hari Raya"
+              data-description="Inspirasi hadiah untuk perayaan dan kebersamaan keluarga."
+              aria-label="Perbesar gambar inspirasi hampers Lebaran"
+              style="display:block;width:100%;border:0;text-align:left"
+            >
+              <img
+                src="Harmerslebaran.jpg"
+                alt="Inspirasi kemasan hampers untuk hari perayaan"
+                loading="lazy"
+              >
+              <span class="image-index">05</span>
+              <span class="zoom-indicator">↗</span>
+            </button>
+
+            <div class="card-content">
+              <span class="card-category">Festive moments</span>
+              <h3>Hampers Lebaran & Hari Raya</h3>
+              <span class="card-price">Rp 240.000</span>
+
+              <p>
+                Bingkisan silaturahmi bernuansa hijau dan emas lengkap dengan
+                pita ucapan Idul Fitri. Berisi wafer kaleng, sirup, teh celup,
+                kopi, dan kebutuhan jamuan keluarga.
+              </p>
+
+              <div class="card-actions">
+                <button
+                  class="text-button detail-trigger"
+                  type="button"
+                  data-title="Hampers Lebaran & Hari Raya"
+                  data-description="Koleksi hampers hari raya mengambil inspirasi dari tradisi silaturahmi dan kebersamaan keluarga dengan nuansa hijau dan gold yang meriah."
+                  data-points="Nuansa hijau dan gold khas Idul Fitri|Keranjang kokoh dengan pita ucapan|Isi aneka kudapan, sirup, kopi, dan teh|Tersedia juga varian Hampers Imlek"
+                >
+                  Detail <span>→</span>
+                </button>
+
+                <button
+                  class="btn-order add-to-cart"
+                  type="button"
+                  data-id="hampers-lebaran"
+                  data-name="Hampers Lebaran & Hari Raya"
+                  data-price="240000"
+                  data-image="Harmerslebaran.jpg"
+                >
+                  + Pesan
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SEASONAL STORIES -->
+    <section class="section seasonal-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Celebrate every season</div>
+          <h2>Setiap perayaan punya bahasa keindahannya sendiri.</h2>
+          <p>
+            Koleksi spesial musiman untuk Natal, Lebaran, dan Tahun Baru Imlek
+            yang juga dapat langsung kamu pesan ke dalam keranjang.
+          </p>
+        </div>
+
+        <div class="seasonal-grid">
+
+          <article class="season-card">
+            <img
+              src="Hampersakhirtahun.jpg"
+              alt="Inspirasi hadiah Natal"
+              loading="lazy"
+            >
+            <div class="season-content">
+              <span class="season-label">December moments</span>
+              <h3>Christmas Elegance</h3>
+              <span class="season-price">Rp 295.000</span>
+              <p>
+                Nuansa hijau, merah, dan gold menghidupkan kesan hangat
+                melalui pita, ornamen dekoratif, dan komposisi kemasan
+                yang terinspirasi dari suasana akhir tahun.
+              </p>
+              <button
+                class="btn-order-gold add-to-cart"
+                type="button"
+                data-id="season-christmas"
+                data-name="Christmas Elegance Hampers"
+                data-price="295000"
+                data-image="Hampersakhirtahun.jpg"
+              >
+                + Pesan Paket Ini
+              </button>
+            </div>
+          </article>
+
+          <article class="season-card">
+            <img
+              src="Harmerslebaran.jpg"
+              alt="Inspirasi hampers Lebaran"
+              loading="lazy"
+            >
+            <div class="season-content">
+              <span class="season-label">Moments of togetherness</span>
+              <h3>Lebaran Serenity</h3>
+              <span class="season-price">Rp 230.000</span>
+              <p>
+                Palet hijau-emas, kemasan bersih, dan detail pita ucapan
+                menghadirkan kesan hangat untuk menyambut silaturahmi
+                dan berbagi kebahagiaan bersama keluarga.
+              </p>
+              <button
+                class="btn-order-gold add-to-cart"
+                type="button"
+                data-id="season-lebaran"
+                data-name="Lebaran Serenity Hampers"
+                data-price="230000"
+                data-image="Harmerslebaran.jpg"
+              >
+                + Pesan Paket Ini
+              </button>
+            </div>
+          </article>
+
+          <article class="season-card">
+            <img
+              src="Hamperimlek.jpg"
+              alt="Inspirasi hadiah Imlek"
+              loading="lazy"
+            >
+            <div class="season-content">
+              <span class="season-label">A new beginning</span>
+              <h3>Lunar Celebration</h3>
+              <span class="season-price">Rp 320.000</span>
+              <p>
+                Sentuhan merah dan gold menghadirkan tampilan meriah untuk
+                perayaan Imlek, lengkap dengan kotak hadiah premium,
+                amplop angpao, dan peralatan makan kayu artistik.
+              </p>
+              <button
+                class="btn-order-gold add-to-cart"
+                type="button"
+                data-id="season-imlek"
+                data-name="Lunar Celebration Hampers (Imlek)"
+                data-price="320000"
+                data-image="Hamperimlek.jpg"
+              >
+                + Pesan Paket Ini
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CRAFTSMANSHIP -->
+    <section class="section">
+      <div class="container craft-grid">
+
+        <div class="craft-copy">
+          <div class="eyebrow">Behind the artistry</div>
+
+          <h2>
+            Keindahan dimulai dari
+            <span class="text-gold">ketelitian.</span>
+          </h2>
+
+          <p>
+            Rangkaian yang terlihat sederhana sering kali melalui proses
+            pertimbangan yang panjang. Komposisi warna, proporsi, titik
+            fokus, serta tekstur setiap bahan perlu diselaraskan agar
+            menghasilkan tampilan yang utuh.
+          </p>
+
+          <p>
+            Dalam seni merangkai, kemasan bukan hanya pelindung.
+            Kertas, pita, wadah, dan ornamen membantu membangun karakter
+            hadiah sekaligus menegaskan pesan yang ingin disampaikan.
+          </p>
+
+          <div class="craft-list">
+
+            <div class="craft-item">
+              <span class="craft-number">01</span>
+              <div>
+                <h3>Kurasi material</h3>
+                <p>
+                  Mempertimbangkan warna, tekstur, kondisi, dan
+                  kesesuaian setiap material dengan konsep rangkaian.
+                </p>
+              </div>
+            </div>
+
+            <div class="craft-item">
+              <span class="craft-number">02</span>
+              <div>
+                <h3>Harmoni komposisi</h3>
+                <p>
+                  Menyatukan elemen utama dan pendukung agar tidak
+                  saling mendominasi serta tetap nyaman dipandang.
+                </p>
+              </div>
+            </div>
+
+            <div class="craft-item">
+              <span class="craft-number">03</span>
+              <div>
+                <h3>Finishing yang rapi</h3>
+                <p>
+                  Memperhatikan pengikat, lipatan, stabilitas,
+                  dan tampilan akhir setiap rangkaian.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="craft-image">
+          <img
+            src="Parselbuah.png"
+            alt="Detail parsel buah segar pilihan"
+            loading="lazy"
+          >
+          <img
+            src="BuketBunga.jpg"
+            alt="Komposisi buket bunga dekoratif"
+            loading="lazy"
+          >
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CARE GUIDE -->
+    <section class="section care-section" id="perawatan">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">A little care goes a long way</div>
+          <h2>
+            Panduan menjaga
+            <span class="text-gold">keindahan hadiah.</span>
+          </h2>
+          <p>
+            Setiap bahan memiliki kebutuhan yang berbeda. Dengan
+            penanganan yang sesuai, buket dan hampers dapat tetap
+            rapi, menarik, serta terjaga kualitasnya.
+          </p>
+        </div>
+
+        <div class="care-grid">
+
+          <article class="care-card">
+            <div class="care-icon">✿</div>
+            <h3>Bunga Segar</h3>
+            <p>
+              Tempatkan bunga di area yang sejuk dengan pencahayaan
+              tidak langsung. Hindari paparan panas, angin kencang,
+              dan buah matang yang dapat mempercepat proses layu.
+            </p>
+          </article>
+
+          <article class="care-card">
+            <div class="care-icon">❋</div>
+            <h3>Bunga Artificial</h3>
+            <p>
+              Jauhkan dari debu berlebihan dan kelembapan tinggi.
+              Bersihkan dengan kuas lembut atau kain kering dan simpan
+              di tempat kering agar bentuk kelopak tetap terjaga.
+            </p>
+          </article>
+
+          <article class="care-card">
+            <div class="care-icon">❧</div>
+            <h3>Buket & Parsel Buah</h3>
+            <p>
+              Simpan di tempat sejuk sebelum dikonsumsi. Cuci bersih buah
+              terlebih dahulu dan lepaskan tusuk penyangga atau pita
+              dekorasi sebelum disajikan.
+            </p>
+          </article>
+
+          <article class="care-card">
+            <div class="care-icon">♡</div>
+            <h3>Seserahan & Hampers</h3>
+            <p>
+              Simpan kemasan pada permukaan rata, kering, dan stabil.
+              Hindari menumpuk benda berat di atas kotak dekoratif agar
+              pita dan ornamen tidak berubah bentuk.
+            </p>
+          </article>
+
+          <article class="care-card">
+            <div class="care-icon">❄</div>
+            <h3>Koleksi Musiman</h3>
+            <p>
+              Untuk hampers berisi makanan dan minuman, periksa label
+              tanggal kedaluwarsa serta simpan di ruangan sejuk dan
+              terhindar dari sinar matahari langsung.
+            </p>
+          </article>
+
+        </div>
+
+        <div class="care-note">
+          <strong>Catatan penting:</strong>
+          Daya tahan setiap produk berbeda-beda, bergantung pada jenis
+          bunga atau buah, kondisi lingkungan, material kemasan, dan
+          cara penanganannya.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- LOCATION -->
+    <section class="section" id="lokasi">
+      <div class="container location-grid">
+
+        <div class="location-copy">
+          <div class="eyebrow">Visit our studio</div>
+
+          <h2>
+            Temukan kami di
+            <span class="text-gold">Jl. Pancasila.</span>
+          </h2>
+
+          <p>
+            Pesan secara online melalui katalog di atas, lalu ambil pesananmu
+            langsung di studio kami sesuai jadwal operasional berikut.
+          </p>
+
+          <div class="location-detail">
+            <span class="location-icon">⌖</span>
+            <div>
+              <h3>Alamat studio</h3>
+              <p>Jl. Pancasila — Parsel Jaya & Hampers Studio</p>
+            </div>
+          </div>
+
+          <div class="location-detail">
+            <span class="location-icon">◷</span>
+            <div>
+              <h3>Jam operasional</h3>
+              <p>
+                Senin–Sabtu: 09.00–18.00 WIB<br>
+                Minggu & Hari Libur: Berdasarkan janji temu WhatsApp.
+              </p>
+            </div>
+          </div>
+
+          <div class="location-detail">
+            <span class="location-icon">✉</span>
+            <div>
+              <h3>Kontak & WhatsApp Pemesanan</h3>
+              <p>
+                WhatsApp: <strong>+62 838-3886-0469</strong><br>
+                Mendukung pembayaran QRIS (DANA / E-Wallet / M-Banking) & Tunai di toko.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="map-mock"
+          role="img"
+          aria-label="Ilustrasi peta dekoratif untuk lokasi Parsel Jaya di Jalan Pancasila"
+        >
+          <div class="map-road"></div>
+          <div class="map-road road-two"></div>
+          <div class="map-road road-three"></div>
+
+          <div class="map-block block-one"></div>
+          <div class="map-block block-two"></div>
+          <div class="map-block block-three"></div>
+
+          <div class="map-card">
+            <div class="map-pin">⌖</div>
+            <h3>Parsel Jaya</h3>
+            <p>
+              Bouquet & Hampers Studio<br>
+              Jl. Pancasila
+            </p>
+            <div class="divider" style="margin:17px auto"></div>
+            <p>WA: +62 838-3886-0469</p>
+          </div>
+
+          <span class="map-caption">
+            Ilustrasi peta — lokasi pengambilan pesanan
+          </span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div>
+          <a class="brand" href="#beranda">
+            <span class="brand-symbol">P</span>
+            <span class="brand-name">
+              Parsel Jaya
+              <small>& Hampers Studio</small>
+            </span>
+          </a>
+
+          <p class="footer-intro">
+            Merangkai keindahan melalui buket dan hampers yang
+            mengutamakan harmoni, detail, dan makna. Sebuah ruang
+            kreatif untuk setiap momen istimewa Anda.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-title">Navigasi</div>
+          <div class="footer-links">
+            <a href="#beranda">Beranda</a>
+            <a href="#tentang">Tentang Kami</a>
+            <a href="#galeri">Galeri & Pemesanan</a>
+            <a href="#perawatan">Panduan Perawatan</a>
+            <a href="#lokasi">Lokasi Studio</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-title">Layanan & Kontak</div>
+          <div class="footer-links">
+            <p>Alamat: Jl. Pancasila</p>
+            <p>WhatsApp: +62 838-3886-0469</p>
+            <p>Pembayaran: QRIS & Tunai di Toko</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Parsel Jaya & Hampers Studio. All rights reserved.</span>
+        <span>Art of Thoughtful Gifting</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- FLOATING CART BUTTON -->
+  <button class="floating-cart" type="button" id="floating-cart-btn" aria-label="Buka keranjang belanja">
+    <span>🛒 Keranjang</span>
+    <span class="cart-badge" id="floating-cart-count">0</span>
+  </button>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- SHOPEE-STYLE CART & CHECKOUT MODAL -->
+  <div class="cart-modal" id="cart-modal" aria-hidden="true">
+    <div class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-modal-title">
+      <div class="cart-header">
+        <h2 id="cart-modal-title">Keranjang Pesanan</h2>
+        <button class="dialog-close" type="button" id="close-cart-btn" aria-label="Tutup keranjang" style="position:static">×</button>
+      </div>
+
+      <div class="cart-body" id="cart-body">
+        <!-- Empty State -->
+        <div class="cart-empty" id="cart-empty-state">
+          <p>Keranjang pesananmu masih kosong.<br>Yuk pilih buket atau hampers favoritmu terlebih dahulu!</p>
+          <button type="button" class="btn-primary" id="browse-products-btn">Lihat Katalog Produk</button>
+        </div>
+
+        <!-- Filled State -->
+        <div id="cart-filled-state" style="display:none; flex-direction:column; gap:16px;">
+          <div class="cart-select-all">
+            <label>
+              <input type="checkbox" id="select-all-checkbox" checked>
+              <span>Pilih Semua Produk</span>
+            </label>
+            <span id="selected-items-label">0 produk dipilih</span>
+          </div>
+
+          <div class="cart-items-list" id="cart-items-list"></div>
+
+          <!-- Checkout Details -->
+          <div class="checkout-section">
+            <h3>Informasi Pemesan & Pembayaran</h3>
+
+            <div class="form-group">
+              <label for="customer-name">Nama Pemesan</label>
+              <input
+                type="text"
+                id="customer-name"
+                class="form-input"
+                placeholder="Masukkan nama lengkap Anda..."
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="customer-note">Catatan / Rencana Jam Ambil di Toko (Opsional)</label>
+              <input
+                type="text"
+                id="customer-note"
+                class="form-input"
+                placeholder="Contoh: Ambil sore jam 4, kartu ucapan ultah"
+              >
+            </div>
+
+            <div class="form-group">
+              <label>Pilih Metode Pembayaran</label>
+              <div class="payment-options">
+                <label class="payment-card active" id="opt-tunai">
+                  <input type="radio" name="payment_method" value="Tunai (Bayar saat Ambil di Toko)" checked>
+                  <span class="payment-title">💵 Tunai</span>
+                  <span class="payment-desc">Bayar langsung saat datang mengambil barang di toko.</span>
+                </label>
+
+                <label class="payment-card" id="opt-qris">
+                  <input type="radio" name="payment_method" value="QRIS (Bayar Online - Ambil di Toko)">
+                  <span class="payment-title">📱 QRIS</span>
+                  <span class="payment-desc">Scan QRIS bayar sekarang, tinggal ambil barang di toko.</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- QRIS Image Preview -->
+            <div class="qris-box" id="qris-box">
+              <p>
+                Silakan scan kode <strong>QRIS</strong> di bawah ini menggunakan DANA, GoPay, OVO, ShopeePay, atau Mobile Banking sesuai total pembayaran:
+              </p>
+              <img
+                src="qris.jpeg"
+                alt="QRIS Pembayaran Parsel Jaya"
+                class="qris-preview lightbox-trigger"
+                data-image="qris.jpeg"
+                data-title="QRIS Pembayaran Parsel Jaya"
+                data-description="Scan kode QR ini untuk menyelesaikan pembayaran online sebelum pengambilan barang di toko."
+              >
+              <div class="qris-note">
+                Klik gambar QR untuk memperbesar • Setelah transfer, klik tombol WhatsApp di bawah untuk kirim rincian & bukti bayar.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cart-footer" id="cart-footer" style="display:none;">
+        <div class="cart-total-row">
+          <div>
+            <div class="cart-total-label">Total Pembayaran (<span id="checkout-qty-count">0</span> item)</div>
+            <div class="cart-total-amount" id="checkout-total-price">Rp 0</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-wa-checkout" id="wa-checkout-btn">
+          <span>💬 Pesan Sekarang via WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" type="button" id="lightbox-close" aria-label="Tutup tampilan gambar">×</button>
+      <img class="lightbox-image" id="lightbox-image" src="" alt="">
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+      <div class="lightbox-description" id="lightbox-description"></div>
+    </div>
+  </div>
+
+  <!-- DETAIL DIALOG MODAL -->
+  <div class="detail-dialog" id="detail-dialog" aria-hidden="true">
+    <div class="dialog-panel" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <button class="dialog-close" type="button" id="dialog-close" aria-label="Tutup detail koleksi">×</button>
+      <div class="eyebrow">Collection details</div>
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-description"></p>
+      <ul class="detail-list" id="dialog-points"></ul>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const WHATSAPP_NUMBER = "6283838860469";
+
+      // State Keranjang Belanja
+      let cart = [];
+
+      // Format Rupiah
+      function formatRupiah(angka) {
+        return "Rp " + Number(angka).toLocaleString("id-ID");
+      }
+
+      // Toast Notifikasi
+      const toastEl = document.getElementById("toast");
+      let toastTimer;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, 2400);
+      }
+
+      // Elemen Navigasi Mobile
+      const menuToggle = document.getElementById("menu-toggle");
+      const mainNav = document.getElementById("main-navigation");
+      if (menuToggle && mainNav) {
+        menuToggle.addEventListener("click", () => {
+          const isOpen = mainNav.classList.toggle("open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        mainNav.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            mainNav.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      // Elemen Cart Modal
+      const cartModal = document.getElementById("cart-modal");
+      const cartEmptyState = document.getElementById("cart-empty-state");
+      const cartFilledState = document.getElementById("cart-filled-state");
+      const cartFooter = document.getElementById("cart-footer");
+      const cartItemsList = document.getElementById("cart-items-list");
+      const selectAllCheckbox = document.getElementById("select-all-checkbox");
+      const selectedItemsLabel = document.getElementById("selected-items-label");
+      const checkoutQtyCount = document.getElementById("checkout-qty-count");
+      const checkoutTotalPrice = document.getElementById("checkout-total-price");
+      const waCheckoutBtn = document.getElementById("wa-checkout-btn");
+
+      const navCartCount = document.getElementById("nav-cart-count");
+      const heroCartCount = document.getElementById("hero-cart-count");
+      const floatingCartCount = document.getElementById("floating-cart-count");
+
+      function openCart() {
+        cartModal.classList.add("open");
+        cartModal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("no-scroll");
+        renderCart();
+      }
+
+      function closeCart() {
+        cartModal.classList.remove("open");
+        cartModal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("no-scroll");
+      }
+
+      document.getElementById("open-cart-nav").addEventListener("click", openCart);
+      document.getElementById("open-cart-hero").addEventListener("click", openCart);
+      document.getElementById("floating-cart-btn").addEventListener("click", openCart);
+      document.getElementById("close-cart-btn").addEventListener("click", closeCart);
+      document.getElementById("browse-products-btn").addEventListener("click", () => {
+        closeCart();
+        document.getElementById("galeri").scrollIntoView({ behavior: "smooth" });
+      });
+
+      cartModal.addEventListener("click", (e) => {
+        if (e.target === cartModal) closeCart();
+      });
+
+      // Tambah ke Keranjang
+      function addToCart(product) {
+        const existing = cart.find((item) => item.id === product.id);
+        if (existing) {
+          existing.qty += 1;
+          existing.selected = true;
+        } else {
+          cart.push({
+            id: product.id,
+            name: product.name,
+            price: Number(product.price),
+            image: product.image,
+            qty: 1,
+            selected: true
+          });
+        }
+        updateBadges();
+        renderCart();
+        showToast("✓ " + product.name + " masuk ke keranjang");
+      }
+
+      document.querySelectorAll(".add-to-cart").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          addToCart({
+            id: btn.dataset.id,
+            name: btn.dataset.name,
+            price: btn.dataset.price,
+            image: btn.dataset.image
+          });
+        });
+      });
+
+      function updateBadges() {
+        const totalBadgeQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        navCartCount.textContent = totalBadgeQty;
+        heroCartCount.textContent = totalBadgeQty;
+        floatingCartCount.textContent = totalBadgeQty;
+      }
+
+      // Render Isi Keranjang Ala Shopee
+      function renderCart() {
+        updateBadges();
+
+        if (cart.length === 0) {
+          cartEmptyState.style.display = "block";
+          cartFilledState.style.display = "none";
+          cartFooter.style.display = "none";
+          return;
+        }
+
+        cartEmptyState.style.display = "none";
+        cartFilledState.style.display = "flex";
+        cartFooter.style.display = "block";
+
+        cartItemsList.innerHTML = "";
+        let selectedProductsCount = 0;
+        let totalSelectedQty = 0;
+        let totalSelectedAmount = 0;
+
+        cart.forEach((item, index) => {
+          if (item.selected) {
+            selectedProductsCount += 1;
+            totalSelectedQty += item.qty;
+            totalSelectedAmount += item.price * item.qty;
+          }
+
+          const row = document.createElement("div");
+          row.className = "cart-item";
+          row.innerHTML = `
+            <input type="checkbox" class="item-checkbox" data-index="${index}" ${item.selected ? "checked" : ""} aria-label="Pilih ${item.name}">
+            <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+            <div class="cart-item-info">
+              <h4>${item.name}</h4>
+              <div class="cart-item-price">${formatRupiah(item.price)} / pcs</div>
+              <div class="cart-item-controls">
+                <div class="qty-box">
+                  <button type="button" class="qty-btn qty-minus" data-index="${index}" aria-label="Kurangi jumlah">−</button>
+                  <span class="qty-val">${item.qty}</span>
+                  <button type="button" class="qty-btn qty-plus" data-index="${index}" aria-label="Tambah jumlah">+</button>
+                </div>
+                <button type="button" class="remove-item-btn" data-index="${index}">Hapus</button>
+              </div>
+            </div>
+          `;
+          cartItemsList.appendChild(row);
+        });
+
+        selectAllCheckbox.checked = cart.length > 0 && cart.every((i) => i.selected);
+        selectedItemsLabel.textContent = `${selectedProductsCount} jenis produk dipilih`;
+        checkoutQtyCount.textContent = totalSelectedQty;
+        checkoutTotalPrice.textContent = formatRupiah(totalSelectedAmount);
+        waCheckoutBtn.disabled = totalSelectedQty === 0;
+
+        // Bind events inside cart
+        cartItemsList.querySelectorAll(".item-checkbox").forEach((cb) => {
+          cb.addEventListener("change", (e) => {
+            const idx = Number(e.target.dataset.index);
+            cart[idx].selected = e.target.checked;
+            renderCart();
+          });
+        });
+
+        cartItemsList.querySelectorAll(".qty-minus").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const idx = Number(e.target.dataset.index);
+            if (cart[idx].qty > 1) {
+              cart[idx].qty -= 1;
+            } else {
+              cart.splice(idx, 1);
+            }
+            renderCart();
+          });
+        });
+
+        cartItemsList.querySelectorAll(".qty-plus").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const idx = Number(e.target.dataset.index);
+            cart[idx].qty += 1;
+            renderCart();
+          });
+        });
+
+        cartItemsList.querySelectorAll(".remove-item-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const idx = Number(e.target.dataset.index);
+            cart.splice(idx, 1);
+            renderCart();
+          });
+        });
+      }
+
+      // Pilih Semua Checkbox
+      selectAllCheckbox.addEventListener("change", (e) => {
+        const checked = e.target.checked;
+        cart.forEach((item) => {
+          item.selected = checked;
+        });
+        renderCart();
+      });
+
+      // Pilihan Metode Pembayaran (Tunai vs QRIS)
+      const optTunai = document.getElementById("opt-tunai");
+      const optQris = document.getElementById("opt-qris");
+      const qrisBox = document.getElementById("qris-box");
+      const paymentRadios = document.querySelectorAll('input[name="payment_method"]');
+
+      paymentRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (radio.value.startsWith("QRIS")) {
+            optQris.classList.add("active");
+            optTunai.classList.remove("active");
+            qrisBox.classList.add("visible");
+          } else {
+            optTunai.classList.add("active");
+            optQris.classList.remove("active");
+            qrisBox.classList.remove("visible");
+          }
+        });
+      });
+
+      // Checkout Otomatis ke WhatsApp (+6283838860469)
+      waCheckoutBtn.addEventListener("click", () => {
+        const selectedItems = cart.filter((item) => item.selected);
+        if (selectedItems.length === 0) return;
+
+        const customerName = document.getElementById("customer-name").value.trim() || "Pelanggan";
+        const customerNote = document.getElementById("customer-note").value.trim() || "-";
+        const selectedPayment = document.querySelector('input[name="payment_method"]:checked').value;
+
+        let totalQty = 0;
+        let totalPrice = 0;
+        const itemLines = selectedItems.map((item, idx) => {
+          const subtotal = item.price * item.qty;
+          totalQty += item.qty;
+          totalPrice += subtotal;
+          return `${idx + 1}. ${item.name} — ${item.qty} pcs (${formatRupiah(subtotal)})`;
+        });
+
+        let message =
+          `Halo *Parsel Jaya & Hampers Studio*, saya ingin memesan:\n\n` +
+          `*Nama Pemesan:* ${customerName}\n` +
+          `*Daftar Pesanan:*\n${itemLines.join("\n")}\n\n` +
+          `*Total Barang:* ${totalQty} pcs\n` +
+          `*Total Pembayaran:* ${formatRupiah(totalPrice)}\n` +
+          `*Metode Pembayaran:* ${selectedPayment}\n` +
+          `*Catatan / Jadwal Ambil:* ${customerNote}\n\n`;
+
+        if (selectedPayment.startsWith("QRIS")) {
+          message += `_Saya memilih pembayaran QRIS, berikut saya lampirkan bukti pembayarannya._`;
+        } else {
+          message += `_Saya akan membayar tunai saat mengambil pesanan di studio Jl. Pancasila._`;
+        }
+
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      });
+
+      // Lightbox Perbesar Gambar (termasuk QRIS)
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImage = document.getElementById("lightbox-image");
+      const lightboxCaption = document.getElementById("lightbox-caption");
+      const lightboxDescription = document.getElementById("lightbox-description");
+      const lightboxClose = document.getElementById("lightbox-close");
+
+      document.querySelectorAll(".lightbox-trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          lightboxImage.src = trigger.dataset.image;
+          lightboxImage.alt = trigger.dataset.title || "Pratinjau gambar";
+          lightboxCaption.textContent = trigger.dataset.title || "";
+          lightboxDescription.textContent = trigger.dataset.description || "";
+          lightbox.classList.add("open");
+          lightbox.setAttribute("aria-hidden", "false");
+          document.body.classList.add("no-scroll");
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+        if (!cartModal.classList.contains("open")) {
+          document.body.classList.remove("no-scroll");
+        }
+      }
+
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      // Detail Dialog Koleksi
+      const detailDialog = document.getElementById("detail-dialog");
+      const dialogTitle = document.getElementById("dialog-title");
+      const dialogDescription = document.getElementById("dialog-description");
+      const dialogPoints = document.getElementById("dialog-points");
+      const dialogClose = document.getElementById("dialog-close");
+
+      document.querySelectorAll(".detail-trigger").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          dialogTitle.textContent = btn.dataset.title || "";
+          dialogDescription.textContent = btn.dataset.description || "";
+          dialogPoints.innerHTML = "";
+          const points = (btn.dataset.points || "").split("|").filter(Boolean);
+          points.forEach((pt) => {
+            const li = document.createElement("li");
+            li.textContent = pt;
+            dialogPoints.appendChild(li);
+          });
+          detailDialog.classList.add("open");
+          detailDialog.setAttribute("aria-hidden", "false");
+          document.body.classList.add("no-scroll");
+        });
+      });
+
+      function closeDetailDialog() {
+        detailDialog.classList.remove("open");
+        detailDialog.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("no-scroll");
+      }
+
+      dialogClose.addEventListener("click", closeDetailDialog);
+      detailDialog.addEventListener("click", (e) => {
+        if (e.target === detailDialog) closeDetailDialog();
+      });
+
+      // Tutup modal dengan tombol Escape
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (lightbox.classList.contains("open")) closeLightbox();
+          else if (detailDialog.classList.contains("open")) closeDetailDialog();
+          else if (cartModal.classList.contains("open")) closeCart();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
